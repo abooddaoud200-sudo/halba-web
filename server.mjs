@@ -26,6 +26,7 @@ if(process.argv.includes('--build')){
  try{
  const ok=(req.headers.cookie||'').split(';').some(x=>x.trim()===cookie)
  res.setHeader('Cache-Control','no-store')
+ if(p==='/google8c84375cf218c2a4.html'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end('google-site-verification: google8c84375cf218c2a4.html')}
  if(p==='/health')return res.end('ok')
  if(p==='/accept'&&req.method==='POST'&&req.headers['x-halba-terms']==='v1'){
  res.writeHead(204,{'Set-Cookie':cookie+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000'});return res.end()
